@@ -1,58 +1,76 @@
 # Rule-Based AI Chatbot
 
-print("=" * 50)
-print("Welcome to the Rule-Based AI Chatbot!")
-print("Type 'exit' or 'bye' to end the chat.")
-print("=" * 50)
+from datetime import datetime
 
-while True:
-    user = input("\nYou: ").strip().lower()
+EXIT_WORDS = {"exit", "bye", "quit"}
+GREETINGS = {"hi", "hello", "hey", "good morning", "good evening"}
 
-    # Exit
-    if user in ["exit", "bye", "quit"]:
-        print("Bot: Goodbye! Have a great day!")
-        break
 
-    # Greetings
-    elif user in ["hi", "hello", "hey", "good morning", "good evening"]:
-        print("Bot: Hello! Nice to meet you.")
+def get_response(user):
+    """Return the bot's reply for one user message, or None to end the chat."""
+    user = user.strip().lower().strip("!.?")
 
-    # Asking name
-    elif "your name" in user:
-        print("Bot: My name is AI Chatbot.")
+    if user in EXIT_WORDS:
+        return None
 
-    # Asking about chatbot
-    elif "how are you" in user:
-        print("Bot: I'm doing great! Thanks for asking.")
+    if not user:
+        return "Please type something, or 'exit' to end the chat."
 
-    # Asking time
-    elif "time" in user:
-        from datetime import datetime
-        current_time = datetime.now().strftime("%I:%M %p")
-        print("Bot: Current time is", current_time)
+    if user in GREETINGS:
+        return "Hello! Nice to meet you."
 
-    # Asking date
-    elif "date" in user:
-        from datetime import datetime
-        current_date = datetime.now().strftime("%d-%m-%Y")
-        print("Bot: Today's date is", current_date)
+    if "your name" in user:
+        return "My name is AI Chatbot."
 
-    # Asking about AI
-    elif "what is ai" in user:
-        print("Bot: AI stands for Artificial Intelligence. It enables machines to perform tasks that usually require human intelligence.")
+    if "how are you" in user:
+        return "I'm doing great! Thanks for asking."
 
-    # Asking help
-    elif "help" in user:
-        print("Bot: I can answer simple questions, greet you, tell the date and time, and chat with you.")
+    if "time" in user:
+        return "Current time is " + datetime.now().strftime("%I:%M %p")
 
-    # Thank you
-    elif "thank" in user:
-        print("Bot: You're welcome!")
+    if "date" in user:
+        return "Today's date is " + datetime.now().strftime("%d-%m-%Y")
 
-    # Favourite colour
-    elif "favorite color" in user or "favourite colour" in user:
-        print("Bot: I like blue because it represents technology.")
+    if "what is ai" in user:
+        return (
+            "AI stands for Artificial Intelligence. It enables machines to "
+            "perform tasks that usually require human intelligence."
+        )
 
-    # Default response
-    else:
-        print("Bot: Sorry, I don't understand that. Please try another question.")
+    if "help" in user:
+        return (
+            "I can answer simple questions, greet you, tell the date and "
+            "time, and chat with you."
+        )
+
+    if "thank" in user:
+        return "You're welcome!"
+
+    if "favorite color" in user or "favourite colour" in user:
+        return "I like blue because it represents technology."
+
+    return "Sorry, I don't understand that. Please try another question."
+
+
+def main():
+    print("=" * 50)
+    print("Welcome to the Rule-Based AI Chatbot!")
+    print("Type 'exit' or 'bye' to end the chat.")
+    print("=" * 50)
+
+    while True:
+        try:
+            user = input("\nYou: ")
+        except (EOFError, KeyboardInterrupt):
+            print("\nBot: Goodbye! Have a great day!")
+            break
+
+        response = get_response(user)
+        if response is None:
+            print("Bot: Goodbye! Have a great day!")
+            break
+        print("Bot:", response)
+
+
+if __name__ == "__main__":
+    main()
