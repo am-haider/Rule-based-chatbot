@@ -1,0 +1,67 @@
+"""Tests for the rule-based chatbot's get_response function.
+
+Run with:  python -m unittest test_chatbot -v
+"""
+
+import unittest
+
+from Rule_based_chatbot import get_response
+
+
+class TestGetResponse(unittest.TestCase):
+    def test_greetings(self):
+        for message in ["hi", "hello", "hey", "good morning", "good evening"]:
+            with self.subTest(message=message):
+                self.assertEqual(get_response(message), "Hello! Nice to meet you.")
+
+    def test_greeting_ignores_case_and_punctuation(self):
+        self.assertEqual(get_response("Hello!"), "Hello! Nice to meet you.")
+
+    def test_exit_words_end_the_chat(self):
+        for message in ["exit", "bye", "quit", "Bye."]:
+            with self.subTest(message=message):
+                self.assertIsNone(get_response(message))
+
+    def test_empty_input(self):
+        self.assertEqual(
+            get_response("   "),
+            "Please type something, or 'exit' to end the chat.",
+        )
+
+    def test_name_question(self):
+        self.assertEqual(
+            get_response("what is your name?"), "My name is AI Chatbot."
+        )
+
+    def test_how_are_you(self):
+        self.assertEqual(
+            get_response("how are you"), "I'm doing great! Thanks for asking."
+        )
+
+    def test_time_and_date(self):
+        self.assertTrue(get_response("what time is it").startswith("Current time is "))
+        self.assertTrue(
+            get_response("what is the date today").startswith("Today's date is ")
+        )
+
+    def test_what_is_ai(self):
+        self.assertIn("Artificial Intelligence", get_response("what is ai"))
+
+    def test_help_and_thanks(self):
+        self.assertIn("I can answer", get_response("help"))
+        self.assertEqual(get_response("thank you"), "You're welcome!")
+
+    def test_favourite_colour_both_spellings(self):
+        expected = "I like blue because it represents technology."
+        self.assertEqual(get_response("what is your favorite color"), expected)
+        self.assertEqual(get_response("what is your favourite colour"), expected)
+
+    def test_unknown_input(self):
+        self.assertEqual(
+            get_response("tell me a story about dragons"),
+            "Sorry, I don't understand that. Please try another question.",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
