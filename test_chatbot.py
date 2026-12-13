@@ -56,6 +56,13 @@ class TestGetResponse(unittest.TestCase):
         self.assertEqual(get_response("what is your favorite color"), expected)
         self.assertEqual(get_response("what is your favourite colour"), expected)
 
+    def test_substrings_do_not_trigger_rules(self):
+        # "update" contains "date" and "sometimes" contains "time", but
+        # neither message is asking for the date or the time.
+        unknown = "Sorry, I don't understand that. Please try another question."
+        self.assertEqual(get_response("please update me"), unknown)
+        self.assertEqual(get_response("sometimes I code"), unknown)
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
