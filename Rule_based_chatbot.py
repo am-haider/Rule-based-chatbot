@@ -1,9 +1,19 @@
 # Rule-Based AI Chatbot
 
+import re
 from datetime import datetime
 
 EXIT_WORDS = {"exit", "bye", "quit"}
 GREETINGS = {"hi", "hello", "hey", "good morning", "good evening"}
+
+
+def _has_word(text, *words):
+    """True if any of `words` appears as a whole word in `text`.
+
+    Whole-word matching stops false triggers such as "update" matching
+    "date" or "sometimes" matching "time".
+    """
+    return any(re.search(rf"\b{re.escape(word)}\b", text) for word in words)
 
 
 def get_response(user):
@@ -25,10 +35,10 @@ def get_response(user):
     if "how are you" in user:
         return "I'm doing great! Thanks for asking."
 
-    if "time" in user:
+    if _has_word(user, "time"):
         return "Current time is " + datetime.now().strftime("%I:%M %p")
 
-    if "date" in user:
+    if _has_word(user, "date"):
         return "Today's date is " + datetime.now().strftime("%d-%m-%Y")
 
     if "what is ai" in user:
@@ -37,13 +47,13 @@ def get_response(user):
             "perform tasks that usually require human intelligence."
         )
 
-    if "help" in user:
+    if _has_word(user, "help"):
         return (
             "I can answer simple questions, greet you, tell the date and "
             "time, and chat with you."
         )
 
-    if "thank" in user:
+    if _has_word(user, "thank", "thanks"):
         return "You're welcome!"
 
     if "favorite color" in user or "favourite colour" in user:
