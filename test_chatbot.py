@@ -63,6 +63,24 @@ class TestGetResponse(unittest.TestCase):
         self.assertEqual(get_response("please update me"), unknown)
         self.assertEqual(get_response("sometimes I code"), unknown)
 
+    def test_greeting_with_extra_words(self):
+        self.assertEqual(
+            get_response("hello there"), "Hello! Nice to meet you."
+        )
+        self.assertEqual(
+            get_response("good   morning!"), "Hello! Nice to meet you."
+        )
+
+    def test_greeting_plus_question_answers_the_question(self):
+        self.assertTrue(
+            get_response("hello what time is it").startswith("Current time is ")
+        )
+
+    def test_more_exit_phrases(self):
+        for message in ["goodbye", "see you", "See you later!"]:
+            with self.subTest(message=message):
+                self.assertIsNone(get_response(message))
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
