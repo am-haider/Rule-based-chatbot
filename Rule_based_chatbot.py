@@ -3,7 +3,7 @@
 import re
 from datetime import datetime
 
-EXIT_WORDS = {"exit", "bye", "quit"}
+EXIT_WORDS = {"exit", "bye", "quit", "goodbye", "see you", "see you later"}
 GREETINGS = {"hi", "hello", "hey", "good morning", "good evening"}
 
 
@@ -18,7 +18,9 @@ def _has_word(text, *words):
 
 def get_response(user):
     """Return the bot's reply for one user message, or None to end the chat."""
-    user = user.strip().lower().strip("!.?")
+    # Normalise spacing and trailing punctuation so "Hello ,"
+    # and "good   morning!" match the same rules as "hello".
+    user = " ".join(user.strip().lower().split()).strip("!.?,;:")
 
     if user in EXIT_WORDS:
         return None
@@ -26,8 +28,18 @@ def get_response(user):
     if not user:
         return "Please type something, or 'exit' to end the chat."
 
-    if user in GREETINGS:
-        return "Hello! Nice to meet you."
+    if user in GREETINGS or any(
+        user.startswith(greeting + " ") for greeting in GREETINGS
+    ):
+        # Also covers "hello there" and "good morning everyone".
+        # A greeting followed by a question (e.g. "hello what time
+        # is it") falls through so the question rule answers it.
+        if not (
+            _has_word(user, "time", "date")
+            or "your name" in user
+            or "how are you" in user
+        ):
+            return "Hello! Nice to meet you."
 
     if "your name" in user:
         return "My name is AI Chatbot."
