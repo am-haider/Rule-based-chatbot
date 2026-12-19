@@ -10,7 +10,7 @@ from Rule_based_chatbot import get_response
 
 class TestGetResponse(unittest.TestCase):
     def test_greetings(self):
-        for message in ["hi", "hello", "hey", "good morning", "good evening"]:
+        for message in ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"]:
             with self.subTest(message=message):
                 self.assertEqual(get_response(message), "Hello! Nice to meet you.")
 
@@ -31,6 +31,15 @@ class TestGetResponse(unittest.TestCase):
     def test_name_question(self):
         self.assertEqual(
             get_response("what is your name?"), "My name is AI Chatbot."
+        )
+
+    def test_who_are_you(self):
+        self.assertEqual(
+            get_response("who are you?"), "My name is AI Chatbot."
+        )
+        # A greeting plus the question still answers the question.
+        self.assertEqual(
+            get_response("hello who are you"), "My name is AI Chatbot."
         )
 
     def test_how_are_you(self):
