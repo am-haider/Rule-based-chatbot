@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 
 EXIT_WORDS = {"exit", "bye", "quit", "goodbye", "see you", "see you later"}
-GREETINGS = {"hi", "hello", "hey", "good morning", "good evening"}
+GREETINGS = {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}
 
 
 def _has_word(text, *words):
@@ -37,11 +37,12 @@ def get_response(user):
         if not (
             _has_word(user, "time", "date")
             or "your name" in user
+            or "who are you" in user
             or "how are you" in user
         ):
             return "Hello! Nice to meet you."
 
-    if "your name" in user:
+    if "your name" in user or "who are you" in user:
         return "My name is AI Chatbot."
 
     if "how are you" in user:
