@@ -35,7 +35,7 @@ def get_response(user):
         # A greeting followed by a question (e.g. "hello what time
         # is it") falls through so the question rule answers it.
         if not (
-            _has_word(user, "time", "date")
+            _has_word(user, "time", "date", "day")
             or "your name" in user
             or "who are you" in user
             or "how are you" in user
@@ -53,6 +53,9 @@ def get_response(user):
 
     if _has_word(user, "date"):
         return "Today's date is " + datetime.now().strftime("%d-%m-%Y")
+
+    if "what day" in user or "which day" in user:
+        return "Today is " + datetime.now().strftime("%A")
 
     if "what is ai" in user:
         return (
@@ -97,3 +100,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
