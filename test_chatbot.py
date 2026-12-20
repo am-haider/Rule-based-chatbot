@@ -53,6 +53,12 @@ class TestGetResponse(unittest.TestCase):
             get_response("what is the date today").startswith("Today's date is ")
         )
 
+    def test_day_of_week(self):
+        self.assertTrue(get_response("what day is it today").startswith("Today is "))
+        self.assertTrue(
+            get_response("hello what day is it").startswith("Today is ")
+        )
+
     def test_what_is_ai(self):
         self.assertIn("Artificial Intelligence", get_response("what is ai"))
 
@@ -99,3 +105,4 @@ class TestGetResponse(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
