@@ -59,6 +59,14 @@ class TestGetResponse(unittest.TestCase):
             get_response("hello what day is it").startswith("Today is ")
         )
 
+    def test_month_and_year(self):
+        self.assertTrue(
+            get_response("what month is it").startswith("This month is ")
+        )
+        self.assertTrue(
+            get_response("hello what year is it").startswith("This year is ")
+        )
+
     def test_what_is_ai(self):
         self.assertIn("Artificial Intelligence", get_response("what is ai"))
 
