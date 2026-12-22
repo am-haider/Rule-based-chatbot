@@ -3,8 +3,26 @@
 import re
 from datetime import datetime
 
-EXIT_WORDS = {"exit", "bye", "quit", "goodbye", "see you", "see you later"}
-GREETINGS = {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}
+EXIT_WORDS = {
+    "exit",
+    "bye",
+    "quit",
+    "goodbye",
+    "see you",
+    "see you later",
+    "bye now",
+    "exit please",
+    "quit please",
+}
+GREETINGS = {
+    "hi",
+    "hello",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "good night",
+}
 
 
 def _has_word(text, *words):
@@ -40,6 +58,8 @@ def get_response(user):
             or "who are you" in user
             or "how are you" in user
         ):
+            if user.startswith("good night"):
+                return "Good night! Sleep well."
             return "Hello! Nice to meet you."
 
     if "your name" in user or "who are you" in user:
@@ -106,4 +126,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
