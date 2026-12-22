@@ -104,6 +104,15 @@ class TestGetResponse(unittest.TestCase):
             with self.subTest(message=message):
                 self.assertIsNone(get_response(message))
 
+    def test_good_night_and_polite_exit_phrases(self):
+        self.assertEqual(get_response("good night"), "Good night! Sleep well.")
+        self.assertEqual(
+            get_response("Good night everyone!"), "Good night! Sleep well."
+        )
+        for message in ["bye now", "exit please", "quit please"]:
+            with self.subTest(message=message):
+                self.assertIsNone(get_response(message))
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
@@ -113,4 +122,5 @@ class TestGetResponse(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
