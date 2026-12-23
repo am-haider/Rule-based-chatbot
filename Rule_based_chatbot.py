@@ -83,6 +83,28 @@ def get_response(user):
     if "what year" in user or "which year" in user:
         return "This year is " + datetime.now().strftime("%Y")
 
+    # Simple arithmetic, e.g. "what is 12 + 5" or "7 * 6".
+    # Parsed with a strict pattern, never eval(), so only two
+    # numbers and one operator can reach the calculation.
+    arithmetic = re.fullmatch(
+        r"(?:what is |calculate )?(-?\d+(?:\.\d+)?) *([+\-*/x]) *(-?\d+(?:\.\d+)?)",
+        user,
+    )
+    if arithmetic:
+        left, operator, right = arithmetic.groups()
+        left, right = float(left), float(right)
+        if operator in ("/",) and right == 0:
+            return "Sorry, I cannot divide by zero."
+        result = {
+            "+": left + right,
+            "-": left - right,
+            "*": left * right,
+            "x": left * right,
+            "/": left / right,
+        }[operator]
+        # Show whole numbers without a trailing ".0".
+        return f"The answer is {result:g}."
+
     if "what is ai" in user:
         return (
             "AI stands for Artificial Intelligence. It enables machines to "
@@ -92,7 +114,8 @@ def get_response(user):
     if _has_word(user, "help"):
         return (
             "I can answer simple questions, greet you, tell the date, "
-            "time, day, month and year, and chat with you."
+            "time, day, month and year, do simple sums like "
+            "'what is 12 + 5', and chat with you."
         )
 
     if _has_word(user, "thank", "thanks"):
