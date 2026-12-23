@@ -113,6 +113,14 @@ class TestGetResponse(unittest.TestCase):
             with self.subTest(message=message):
                 self.assertIsNone(get_response(message))
 
+    def test_simple_arithmetic(self):
+        self.assertEqual(get_response("what is 12 + 5"), "The answer is 17.")
+        self.assertEqual(get_response("7 * 6"), "The answer is 42.")
+        self.assertEqual(get_response("calculate 10 / 4"), "The answer is 2.5.")
+        self.assertEqual(
+            get_response("what is 5 / 0"), "Sorry, I cannot divide by zero."
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
