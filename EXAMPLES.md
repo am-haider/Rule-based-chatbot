@@ -1,0 +1,87 @@
+# Example Conversations
+
+A few things the chatbot understands, with the kind of reply to expect.
+Wording for time, date, day, month and year replies uses the current
+moment, so those answers change whenever you ask.
+
+## Greetings
+
+```text
+You: hello
+Bot: Hello! Nice to meet you.
+
+You: good afternoon
+Bot: Hello! Nice to meet you.
+
+You: good night
+Bot: Good night! Sleep well.
+```
+
+A greeting followed by a question answers the question instead:
+
+```text
+You: hello, what day is it?
+Bot: Today is Thursday
+```
+
+## Questions about the bot
+
+```text
+You: what is your name?
+Bot: My name is AI Chatbot.
+
+You: who are you?
+Bot: My name is AI Chatbot.
+
+You: how are you?
+Bot: I'm doing great! Thanks for asking.
+
+You: what is AI?
+Bot: AI stands for Artificial Intelligence. It enables machines to
+     perform tasks that usually require human intelligence.
+```
+
+## Date and time
+
+```text
+You: what time is it?
+Bot: Current time is 09:41 AM
+
+You: what is the date today?
+Bot: Today's date is 24-12-2026
+
+You: what month is it?
+Bot: This month is December
+
+You: what year is it?
+Bot: This year is 2026
+```
+
+## Simple sums
+
+Two numbers and one operator (`+`, `-`, `*`, `x` or `/`):
+
+```text
+You: what is 12 + 5?
+Bot: The answer is 17.
+
+You: 7 * 6
+Bot: The answer is 42.
+
+You: what is 10 / 0?
+Bot: Sorry, I cannot divide by zero.
+```
+
+## Ending the chat
+
+Any of `exit`, `bye`, `quit`, `goodbye`, `see you`, `bye now`,
+`exit please` or `quit please` ends the conversation:
+
+```text
+You: bye
+Bot: Goodbye! Have a great day!
+```
+
+Type `help` at any point for a short summary of what the bot can do.
+Anything it does not recognise gets a polite "Sorry, I don't understand
+that" reply — try rephrasing using the examples above.
