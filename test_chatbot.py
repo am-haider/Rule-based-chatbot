@@ -121,6 +121,11 @@ class TestGetResponse(unittest.TestCase):
             get_response("what is 5 / 0"), "Sorry, I cannot divide by zero."
         )
 
+    def test_percentage_calculation(self):
+        self.assertEqual(get_response("what is 20% of 150"), "The answer is 30.")
+        self.assertEqual(get_response("calculate 12.5% of 80"), "The answer is 10.")
+        self.assertEqual(get_response("50% of 9"), "The answer is 4.5.")
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
