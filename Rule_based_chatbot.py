@@ -83,6 +83,15 @@ def get_response(user):
     if "what year" in user or "which year" in user:
         return "This year is " + datetime.now().strftime("%Y")
 
+    # Percentage of a number, e.g. "what is 20% of 150".
+    percentage = re.fullmatch(
+        r"(?:what is |calculate )?(-?\d+(?:\.\d+)?)% of (-?\d+(?:\.\d+)?)",
+        user,
+    )
+    if percentage:
+        percent, total = (float(value) for value in percentage.groups())
+        return f"The answer is {percent / 100 * total:g}."
+
     # Simple arithmetic, e.g. "what is 12 + 5" or "7 * 6".
     # Parsed with a strict pattern, never eval(), so only two
     # numbers and one operator can reach the calculation.
@@ -115,7 +124,7 @@ def get_response(user):
         return (
             "I can answer simple questions, greet you, tell the date, "
             "time, day, month and year, do simple sums like "
-            "'what is 12 + 5', and chat with you."
+            "'what is 12 + 5' or 'what is 20% of 150', and chat with you."
         )
 
     if _has_word(user, "thank", "thanks"):
