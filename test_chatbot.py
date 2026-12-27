@@ -126,6 +126,28 @@ class TestGetResponse(unittest.TestCase):
         self.assertEqual(get_response("calculate 12.5% of 80"), "The answer is 10.")
         self.assertEqual(get_response("50% of 9"), "The answer is 4.5.")
 
+    def test_unit_conversions(self):
+        self.assertEqual(
+            get_response("convert 10 km to miles"),
+            "The answer is 6.21371 miles.",
+        )
+        self.assertEqual(
+            get_response("what is 100 celsius in fahrenheit"),
+            "The answer is 212 fahrenheit.",
+        )
+        self.assertEqual(
+            get_response("convert 32 fahrenheit to celsius"),
+            "The answer is 0 celsius.",
+        )
+        self.assertEqual(
+            get_response("convert 1 kg to pounds"),
+            "The answer is 2.20462 pounds.",
+        )
+        self.assertEqual(
+            get_response("convert 10 km to kg"),
+            "Sorry, I cannot convert between those units.",
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
