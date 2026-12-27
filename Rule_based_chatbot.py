@@ -92,6 +92,41 @@ def get_response(user):
         percent, total = (float(value) for value in percentage.groups())
         return f"The answer is {percent / 100 * total:g}."
 
+    # Unit conversions, e.g. "convert 10 km to miles" or
+    # "what is 100 celsius in fahrenheit". Strict pattern only.
+    conversion = re.fullmatch(
+        r"(?:what is |convert )?(-?\d+(?:\.\d+)?) "
+        r"(km|kilometres?|kilometers?|miles?|kg|kilograms?|pounds?|lbs?|"
+        r"celsius|fahrenheit) (?:to|in) "
+        r"(km|kilometres?|kilometers?|miles?|kg|kilograms?|pounds?|lbs?|"
+        r"celsius|fahrenheit)",
+        user,
+    )
+    if conversion:
+        value_text, source, target = conversion.groups()
+        value = float(value_text)
+        groups = {
+            "distance": {"km", "kilometre", "kilometres", "kilometer",
+                         "kilometers", "mile", "miles"},
+            "weight": {"kg", "kilogram", "kilograms", "pound", "pounds",
+                       "lb", "lbs"},
+            "temperature": {"celsius", "fahrenheit"},
+        }
+        kind = next((name for name, units in groups.items()
+                     if source in units and target in units), None)
+        if kind is None:
+            return "Sorry, I cannot convert between those units."
+        if kind == "temperature":
+            result = (value * 9 / 5 + 32 if source == "celsius"
+                      else (value - 32) * 5 / 9) if source != target else value
+        elif kind == "distance":
+            km = value if source in groups["distance"] - {"mile", "miles"} else value * 1.609344
+            result = km if target in groups["distance"] - {"mile", "miles"} else km / 1.609344
+        else:
+            kg = value if source in {"kg", "kilogram", "kilograms"} else value * 0.45359237
+            result = kg if target in {"kg", "kilogram", "kilograms"} else kg / 0.45359237
+        return f"The answer is {result:g} {target}."
+
     # Simple arithmetic, e.g. "what is 12 + 5" or "7 * 6".
     # Parsed with a strict pattern, never eval(), so only two
     # numbers and one operator can reach the calculation.
@@ -124,7 +159,8 @@ def get_response(user):
         return (
             "I can answer simple questions, greet you, tell the date, "
             "time, day, month and year, do simple sums like "
-            "'what is 12 + 5' or 'what is 20% of 150', and chat with you."
+            "'what is 12 + 5', 'what is 20% of 150' or "
+            "'convert 10 km to miles', and chat with you."
         )
 
     if _has_word(user, "thank", "thanks"):
