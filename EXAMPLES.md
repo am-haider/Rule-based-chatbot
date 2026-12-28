@@ -72,6 +72,29 @@ You: what is 10 / 0?
 Bot: Sorry, I cannot divide by zero.
 ```
 
+## Percentages, conversions and powers
+
+```text
+You: what is 20% of 150?
+Bot: The answer is 30.
+
+You: convert 10 km to miles
+Bot: The answer is 6.21371 miles.
+
+You: what is 100 celsius in fahrenheit?
+Bot: The answer is 212 fahrenheit.
+
+You: convert 1 kg to pounds
+Bot: The answer is 2.20462 pounds.
+
+You: what is 2 ^ 3?
+Bot: The answer is 8.
+```
+
+Conversions cover kilometres/miles, kilograms/pounds and
+Celsius/Fahrenheit. Powers use `^`, `**` or "to the power of", with
+the exponent capped at 12 so answers stay readable.
+
 ## Ending the chat
 
 Any of `exit`, `bye`, `quit`, `goodbye`, `see you`, `bye now`,
