@@ -127,6 +127,24 @@ def get_response(user):
             result = kg if target in {"kg", "kilogram", "kilograms"} else kg / 0.45359237
         return f"The answer is {result:g} {target}."
 
+    # Powers, e.g. "what is 2 ^ 3" or "2 to the power of 3".
+    # The exponent is capped so a huge power cannot hang the chat
+    # or produce an unreadable answer.
+    power = re.fullmatch(
+        r"(?:what is |calculate )?(-?\d+(?:\.\d+)?) *"
+        r"(?:\^|\*\*|to the power of) *(-?\d+(?:\.\d+)?)",
+        user,
+    )
+    if power:
+        base, exponent = (float(value) for value in power.groups())
+        if abs(exponent) > 12:
+            return "Sorry, that power is too large for me."
+        if base == 0 and exponent < 0:
+            return "Sorry, I cannot divide by zero."
+        if base < 0 and not exponent.is_integer():
+            return "Sorry, I cannot work out that power."
+        return f"The answer is {base ** exponent:g}."
+
     # Simple arithmetic, e.g. "what is 12 + 5" or "7 * 6".
     # Parsed with a strict pattern, never eval(), so only two
     # numbers and one operator can reach the calculation.
@@ -160,7 +178,7 @@ def get_response(user):
             "I can answer simple questions, greet you, tell the date, "
             "time, day, month and year, do simple sums like "
             "'what is 12 + 5', 'what is 20% of 150' or "
-            "'convert 10 km to miles', and chat with you."
+            "'convert 10 km to miles' or 'what is 2 ^ 3', and chat with you."
         )
 
     if _has_word(user, "thank", "thanks"):
