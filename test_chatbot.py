@@ -148,6 +148,25 @@ class TestGetResponse(unittest.TestCase):
             "Sorry, I cannot convert between those units.",
         )
 
+    def test_powers(self):
+        self.assertEqual(get_response("what is 2 ^ 3"), "The answer is 8.")
+        self.assertEqual(
+            get_response("calculate 5 to the power of 2"), "The answer is 25."
+        )
+        self.assertEqual(get_response("2 ** 10"), "The answer is 1024.")
+        self.assertEqual(get_response("3^2"), "The answer is 9.")
+        self.assertEqual(
+            get_response("what is -4 ^ 0.5"),
+            "Sorry, I cannot work out that power.",
+        )
+        self.assertEqual(
+            get_response("what is 2 ^ 20"),
+            "Sorry, that power is too large for me.",
+        )
+        self.assertEqual(
+            get_response("what is 0 ^ -1"), "Sorry, I cannot divide by zero."
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
