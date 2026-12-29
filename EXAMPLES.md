@@ -72,7 +72,7 @@ You: what is 10 / 0?
 Bot: Sorry, I cannot divide by zero.
 ```
 
-## Percentages, conversions and powers
+## Percentages, conversions, powers and square roots
 
 ```text
 You: what is 20% of 150?
@@ -89,11 +89,19 @@ Bot: The answer is 2.20462 pounds.
 
 You: what is 2 ^ 3?
 Bot: The answer is 8.
+
+You: what is square root of 144?
+Bot: The answer is 12.
+
+You: sqrt(81)
+Bot: The answer is 9.
 ```
 
 Conversions cover kilometres/miles, kilograms/pounds and
 Celsius/Fahrenheit. Powers use `^`, `**` or "to the power of", with
-the exponent capped at 12 so answers stay readable.
+the exponent capped at 12 so answers stay readable. Square roots use
+"square root of" or `sqrt(...)`; negative numbers have no real square
+root, so the bot says so instead of guessing.
 
 ## Ending the chat
 
