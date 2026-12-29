@@ -167,6 +167,20 @@ class TestGetResponse(unittest.TestCase):
             get_response("what is 0 ^ -1"), "Sorry, I cannot divide by zero."
         )
 
+    def test_square_roots(self):
+        self.assertEqual(
+            get_response("what is square root of 144"), "The answer is 12."
+        )
+        self.assertEqual(get_response("sqrt(81)"), "The answer is 9.")
+        self.assertEqual(
+            get_response("calculate the square root of 2.25"),
+            "The answer is 1.5.",
+        )
+        self.assertEqual(
+            get_response("what is square root of -4"),
+            "Sorry, I cannot work out the square root of a negative number.",
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
