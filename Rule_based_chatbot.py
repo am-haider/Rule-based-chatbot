@@ -127,6 +127,18 @@ def get_response(user):
             result = kg if target in {"kg", "kilogram", "kilograms"} else kg / 0.45359237
         return f"The answer is {result:g} {target}."
 
+    # Square roots, e.g. "what is square root of 144" or "sqrt(144)".
+    square_root = re.fullmatch(
+        r"(?:what is |calculate )?(?:the )?(?:square root of|sqrt of|sqrt) *"
+        r"\(?(-?\d+(?:\.\d+)?)\)?",
+        user,
+    )
+    if square_root:
+        value = float(square_root.group(1))
+        if value < 0:
+            return "Sorry, I cannot work out the square root of a negative number."
+        return f"The answer is {value ** 0.5:g}."
+
     # Powers, e.g. "what is 2 ^ 3" or "2 to the power of 3".
     # The exponent is capped so a huge power cannot hang the chat
     # or produce an unreadable answer.
@@ -178,7 +190,8 @@ def get_response(user):
             "I can answer simple questions, greet you, tell the date, "
             "time, day, month and year, do simple sums like "
             "'what is 12 + 5', 'what is 20% of 150' or "
-            "'convert 10 km to miles' or 'what is 2 ^ 3', and chat with you."
+            "'convert 10 km to miles', 'what is 2 ^ 3' or "
+            "'what is square root of 144', and chat with you."
         )
 
     if _has_word(user, "thank", "thanks"):
