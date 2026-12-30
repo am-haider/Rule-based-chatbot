@@ -181,6 +181,19 @@ class TestGetResponse(unittest.TestCase):
             "Sorry, I cannot work out the square root of a negative number.",
         )
 
+    def test_cube_roots(self):
+        self.assertEqual(
+            get_response("what is cube root of 27"), "The answer is 3."
+        )
+        self.assertEqual(get_response("cbrt(64)"), "The answer is 4.")
+        self.assertEqual(
+            get_response("calculate the cube root of -8"),
+            "The answer is -2.",
+        )
+        self.assertEqual(
+            get_response("what is cube root of 0"), "The answer is 0."
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
