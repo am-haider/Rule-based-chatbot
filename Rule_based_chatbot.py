@@ -127,6 +127,20 @@ def get_response(user):
             result = kg if target in {"kg", "kilogram", "kilograms"} else kg / 0.45359237
         return f"The answer is {result:g} {target}."
 
+    # Cube roots, e.g. "what is cube root of 27" or "cbrt(64)".
+    # Unlike square roots, cube roots of negative numbers are real.
+    cube_root = re.fullmatch(
+        r"(?:what is |calculate )?(?:the )?(?:cube root of|cbrt of|cbrt) *"
+        r"\(?(-?\d+(?:\.\d+)?)\)?",
+        user,
+    )
+    if cube_root:
+        value = float(cube_root.group(1))
+        result = abs(value) ** (1 / 3)
+        if value < 0:
+            result = -result
+        return f"The answer is {result:g}."
+
     # Square roots, e.g. "what is square root of 144" or "sqrt(144)".
     square_root = re.fullmatch(
         r"(?:what is |calculate )?(?:the )?(?:square root of|sqrt of|sqrt) *"
@@ -191,7 +205,8 @@ def get_response(user):
             "time, day, month and year, do simple sums like "
             "'what is 12 + 5', 'what is 20% of 150' or "
             "'convert 10 km to miles', 'what is 2 ^ 3' or "
-            "'what is square root of 144', and chat with you."
+            "'what is square root of 144' or 'what is cube root of 27', "
+            "and chat with you."
         )
 
     if _has_word(user, "thank", "thanks"):
