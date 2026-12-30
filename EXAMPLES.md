@@ -72,7 +72,7 @@ You: what is 10 / 0?
 Bot: Sorry, I cannot divide by zero.
 ```
 
-## Percentages, conversions, powers and square roots
+## Percentages, conversions, powers and roots
 
 ```text
 You: what is 20% of 150?
@@ -95,13 +95,21 @@ Bot: The answer is 12.
 
 You: sqrt(81)
 Bot: The answer is 9.
+
+You: what is cube root of 27?
+Bot: The answer is 3.
+
+You: cbrt(64)
+Bot: The answer is 4.
 ```
 
 Conversions cover kilometres/miles, kilograms/pounds and
 Celsius/Fahrenheit. Powers use `^`, `**` or "to the power of", with
 the exponent capped at 12 so answers stay readable. Square roots use
 "square root of" or `sqrt(...)`; negative numbers have no real square
-root, so the bot says so instead of guessing.
+root, so the bot says so instead of guessing. Cube roots use
+"cube root of" or `cbrt(...)`, and negative numbers are fine there:
+the cube root of -8 is -2.
 
 ## Ending the chat
 
