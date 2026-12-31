@@ -1,5 +1,6 @@
 # Rule-Based AI Chatbot
 
+import math
 import re
 from datetime import datetime
 
@@ -127,6 +128,20 @@ def get_response(user):
             result = kg if target in {"kg", "kilogram", "kilograms"} else kg / 0.45359237
         return f"The answer is {result:g} {target}."
 
+    # Factorials, e.g. "what is factorial of 5". Whole numbers
+    # only, capped at 20 so the answer stays readable.
+    factorial = re.fullmatch(
+        r"(?:what is |calculate )?(?:the )?factorial of (-?\d+(?:\.\d+)?)",
+        user,
+    )
+    if factorial:
+        value = float(factorial.group(1))
+        if value < 0 or not value.is_integer():
+            return "Sorry, factorial needs a whole number that is not negative."
+        if value > 20:
+            return "Sorry, that factorial is too large for me."
+        return f"The answer is {math.factorial(int(value))}."
+
     # Cube roots, e.g. "what is cube root of 27" or "cbrt(64)".
     # Unlike square roots, cube roots of negative numbers are real.
     cube_root = re.fullmatch(
@@ -205,7 +220,8 @@ def get_response(user):
             "time, day, month and year, do simple sums like "
             "'what is 12 + 5', 'what is 20% of 150' or "
             "'convert 10 km to miles', 'what is 2 ^ 3' or "
-            "'what is square root of 144' or 'what is cube root of 27', "
+            "'what is square root of 144', 'what is cube root of 27' or "
+            "'what is factorial of 5', "
             "and chat with you."
         )
 
