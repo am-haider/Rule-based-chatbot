@@ -194,6 +194,28 @@ class TestGetResponse(unittest.TestCase):
             get_response("what is cube root of 0"), "The answer is 0."
         )
 
+    def test_factorials(self):
+        self.assertEqual(
+            get_response("what is factorial of 5"), "The answer is 120."
+        )
+        self.assertEqual(get_response("factorial of 0"), "The answer is 1.")
+        self.assertEqual(
+            get_response("calculate the factorial of 6"),
+            "The answer is 720.",
+        )
+        self.assertEqual(
+            get_response("what is factorial of -3"),
+            "Sorry, factorial needs a whole number that is not negative.",
+        )
+        self.assertEqual(
+            get_response("what is factorial of 2.5"),
+            "Sorry, factorial needs a whole number that is not negative.",
+        )
+        self.assertEqual(
+            get_response("what is factorial of 21"),
+            "Sorry, that factorial is too large for me.",
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
