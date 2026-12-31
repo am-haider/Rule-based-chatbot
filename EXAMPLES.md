@@ -72,7 +72,7 @@ You: what is 10 / 0?
 Bot: Sorry, I cannot divide by zero.
 ```
 
-## Percentages, conversions, powers and roots
+## Percentages, conversions, powers, roots and factorials
 
 ```text
 You: what is 20% of 150?
@@ -101,6 +101,12 @@ Bot: The answer is 3.
 
 You: cbrt(64)
 Bot: The answer is 4.
+
+You: what is factorial of 5?
+Bot: The answer is 120.
+
+You: factorial of 0
+Bot: The answer is 1.
 ```
 
 Conversions cover kilometres/miles, kilograms/pounds and
@@ -109,7 +115,8 @@ the exponent capped at 12 so answers stay readable. Square roots use
 "square root of" or `sqrt(...)`; negative numbers have no real square
 root, so the bot says so instead of guessing. Cube roots use
 "cube root of" or `cbrt(...)`, and negative numbers are fine there:
-the cube root of -8 is -2.
+the cube root of -8 is -2. Factorials use "factorial of" with a
+whole number from 0 to 20; negative or decimal inputs are rejected.
 
 ## Ending the chat
 
