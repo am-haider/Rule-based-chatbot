@@ -128,6 +128,15 @@ def get_response(user):
             result = kg if target in {"kg", "kilogram", "kilograms"} else kg / 0.45359237
         return f"The answer is {result:g} {target}."
 
+    # Absolute values, e.g. "what is absolute value of -5" or "abs(-3.5)".
+    absolute = re.fullmatch(
+        r"(?:what is |calculate )?(?:the )?(?:absolute value of|abs of|abs) *"
+        r"\(?(-?\d+(?:\.\d+)?)\)?",
+        user,
+    )
+    if absolute:
+        return f"The answer is {abs(float(absolute.group(1))):g}."
+
     # Factorials, e.g. "what is factorial of 5". Whole numbers
     # only, capped at 20 so the answer stays readable.
     factorial = re.fullmatch(
@@ -221,7 +230,7 @@ def get_response(user):
             "'what is 12 + 5', 'what is 20% of 150' or "
             "'convert 10 km to miles', 'what is 2 ^ 3' or "
             "'what is square root of 144', 'what is cube root of 27' or "
-            "'what is factorial of 5', "
+            "'what is factorial of 5' or 'what is absolute value of -5', "
             "and chat with you."
         )
 
