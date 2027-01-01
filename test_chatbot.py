@@ -216,6 +216,19 @@ class TestGetResponse(unittest.TestCase):
             "Sorry, that factorial is too large for me.",
         )
 
+    def test_absolute_values(self):
+        self.assertEqual(
+            get_response("what is absolute value of -5"), "The answer is 5."
+        )
+        self.assertEqual(get_response("abs(-3.5)"), "The answer is 3.5.")
+        self.assertEqual(
+            get_response("calculate the absolute value of 7"),
+            "The answer is 7.",
+        )
+        self.assertEqual(
+            get_response("what is absolute value of 0"), "The answer is 0."
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
