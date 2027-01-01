@@ -72,7 +72,7 @@ You: what is 10 / 0?
 Bot: Sorry, I cannot divide by zero.
 ```
 
-## Percentages, conversions, powers, roots and factorials
+## Percentages, conversions, powers, roots, factorials and absolute values
 
 ```text
 You: what is 20% of 150?
@@ -107,6 +107,12 @@ Bot: The answer is 120.
 
 You: factorial of 0
 Bot: The answer is 1.
+
+You: what is absolute value of -5?
+Bot: The answer is 5.
+
+You: abs(-3.5)
+Bot: The answer is 3.5.
 ```
 
 Conversions cover kilometres/miles, kilograms/pounds and
@@ -117,6 +123,8 @@ root, so the bot says so instead of guessing. Cube roots use
 "cube root of" or `cbrt(...)`, and negative numbers are fine there:
 the cube root of -8 is -2. Factorials use "factorial of" with a
 whole number from 0 to 20; negative or decimal inputs are rejected.
+Absolute values use "absolute value of" or `abs(...)` and drop the
+minus sign, so the absolute value of -5 is 5.
 
 ## Ending the chat
 
