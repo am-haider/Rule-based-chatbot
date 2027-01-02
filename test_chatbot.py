@@ -229,6 +229,29 @@ class TestGetResponse(unittest.TestCase):
             get_response("what is absolute value of 0"), "The answer is 0."
         )
 
+    def test_rounding(self):
+        self.assertEqual(
+            get_response("what is 3.567 rounded to 2 decimal places"),
+            "The answer is 3.57.",
+        )
+        self.assertEqual(
+            get_response("round 3.567 to 1 decimal place"),
+            "The answer is 3.6.",
+        )
+        # Half-up: 2.5 rounds to 3, not Python round()'s 2.
+        self.assertEqual(
+            get_response("what is 2.5 rounded to 0 decimal places"),
+            "The answer is 3.",
+        )
+        self.assertEqual(
+            get_response("calculate -1.25 rounded to 1 decimal place"),
+            "The answer is -1.3.",
+        )
+        self.assertEqual(
+            get_response("what is 3.567 rounded to 7 decimal places"),
+            "Sorry, I can round to at most 6 decimal places.",
+        )
+
     def test_unknown_input(self):
         self.assertEqual(
             get_response("tell me a story about dragons"),
