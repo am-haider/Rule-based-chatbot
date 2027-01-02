@@ -72,7 +72,7 @@ You: what is 10 / 0?
 Bot: Sorry, I cannot divide by zero.
 ```
 
-## Percentages, conversions, powers, roots, factorials and absolute values
+## Percentages, conversions, powers, roots, factorials, absolute values and rounding
 
 ```text
 You: what is 20% of 150?
@@ -113,6 +113,12 @@ Bot: The answer is 5.
 
 You: abs(-3.5)
 Bot: The answer is 3.5.
+
+You: what is 3.567 rounded to 2 decimal places?
+Bot: The answer is 3.57.
+
+You: round 2.5 to 0 decimal places
+Bot: The answer is 3.
 ```
 
 Conversions cover kilometres/miles, kilograms/pounds and
@@ -124,7 +130,9 @@ root, so the bot says so instead of guessing. Cube roots use
 the cube root of -8 is -2. Factorials use "factorial of" with a
 whole number from 0 to 20; negative or decimal inputs are rejected.
 Absolute values use "absolute value of" or `abs(...)` and drop the
-minus sign, so the absolute value of -5 is 5.
+minus sign, so the absolute value of -5 is 5. Rounding uses
+"rounded to N decimal places" or "round ... to N decimal places"
+(up to 6 places) and rounds half up, so 2.5 rounds to 3.
 
 ## Ending the chat
 
