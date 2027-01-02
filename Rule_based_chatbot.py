@@ -2,6 +2,7 @@
 
 import math
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from datetime import datetime
 
 EXIT_WORDS = {
@@ -217,6 +218,27 @@ def get_response(user):
         # Show whole numbers without a trailing ".0".
         return f"The answer is {result:g}."
 
+    # Rounding, e.g. "what is 3.567 rounded to 2 decimal places"
+    # or "round 3.567 to 1 decimal place". Half-up rounding, so
+    # 2.5 rounds to 3 the way most people expect (Python's round()
+    # would give 2). Decimal places are capped at 6.
+    rounding = re.fullmatch(
+        r"(?:what is |calculate )?(-?\d+(?:\.\d+)?) rounded to "
+        r"(\d+) decimal places?",
+        user,
+    ) or re.fullmatch(
+        r"round (-?\d+(?:\.\d+)?) to (\d+) decimal places?",
+        user,
+    )
+    if rounding:
+        value_text, places_text = rounding.groups()
+        places = int(places_text)
+        if places > 6:
+            return "Sorry, I can round to at most 6 decimal places."
+        quantum = Decimal(1).scaleb(-places)
+        result = Decimal(value_text).quantize(quantum, rounding=ROUND_HALF_UP)
+        return f"The answer is {result:f}."
+
     if "what is ai" in user:
         return (
             "AI stands for Artificial Intelligence. It enables machines to "
@@ -230,7 +252,8 @@ def get_response(user):
             "'what is 12 + 5', 'what is 20% of 150' or "
             "'convert 10 km to miles', 'what is 2 ^ 3' or "
             "'what is square root of 144', 'what is cube root of 27' or "
-            "'what is factorial of 5' or 'what is absolute value of -5', "
+            "'what is factorial of 5', 'what is absolute value of -5' or "
+            "'what is 3.567 rounded to 2 decimal places', "
             "and chat with you."
         )
 
